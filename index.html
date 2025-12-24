@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 350px;
+      background: #fff;
+      padding: 20px;
+      margin: 60px auto;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      margin-right: 15px;
+      box-sizing: border-box;
+      
+    }
+
+    button {
+      background: #4facfe;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #f1f1f1;
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 5px;
+    }
+         #app{ text-align: center;
+            
+        
+         }
+
+         
+
+    
+  </style>
+</head>
+<body>
+    <body>
+
+  <div class="container">
+    <h1 id="app">🤝 Donation App</h1>
+
+    <form id="donationForm">
+      <input type="text" id="name" placeholder="Your Name">
+      <input type="email" id="email" placeholder="Your Email">
+      <input type="number" id="amount" placeholder="Donation Amount">
+
+      <select id="purpose">
+        <option value="">Select Purpose</option>
+        <option>Education</option>
+        <option>Medical</option>
+        <option>Poor People</option>
+        <option>Food</option>
+      </select>
+
+      <button type="submit">Donate Now</button>
+    </form>
+
+    <h2>Total Donation: Rs <span id="total">0</span></h2>
+
+    <ul id="donationList"></ul>
+  </div>
+
+  <!-- JAVASCRIPT YAHAN -->
+  <script>
+    let totalDonation = 0;
+
+    document.getElementById("donationForm")
+    .addEventListener("submit", function(e) {
+
+      e.preventDefault();
+
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let amount = document.getElementById("amount").value;
+      let purpose = document.getElementById("purpose").value;
+
+      if (name === "" || email === "" || amount === "" || purpose === "") {
+        alert("Please fill all fields");
+        return;
+      }
+
+      totalDonation += Number(amount);
+      document.getElementById("total").innerText = totalDonation;
+
+      let li = document.createElement("li");
+      li.innerText = name + " donated Rs " + amount + " for " + purpose;
+      document.getElementById("donationList").appendChild(li);
+
+      alert("Thank you for your donation ❤️");
+      document.getElementById("donationForm").reset();
+    });
+  </script>
+
+</body>
+</html>
